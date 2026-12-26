@@ -1,0 +1,874 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\|#1\right\|_E}
+\newcommand{\pnorm}[2]{\left\|#1\right\|_{L^{#2}(\PP)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\law}{\Longrightarrow}
+\newcommand{\dt}{\partial_t}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cp}{C_*}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\operatorname{Var}}
+\hypersetup{pdftitle={Sharp bounds for half-space averages and common-cap kernels},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Sharp bounds for half-space averages\\ and common-cap kernels\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+For every full-dimensional finite log-concave measure on \(\R^d\),
+\(d\ge2\), the maximal operator formed by all half-spaces containing
+the evaluation point is bounded on \(L^q\), uniformly in the measure,
+exactly for \(q>2-2/d\). At the endpoint even weak type fails.
+For the integral kernel reciprocal to the least mass of a half-space
+containing two given points, we determine the exact open interval
+of boundedness, from \(2-2/d\) to its conjugate exponent. The same
+interval is sharp for uniform estimates at a single mass scale.
+The proof gives a weighted inequality for sums of indicators of
+convex caps of arbitrary sizes. The main step exchanges two
+endpoints between sections of different caps. This bounds the
+multiplicity created by slicing, including at a thin end of a cap.
+
+\section{Half-space averages and visibility}
+
+An observation near the boundary of a convex body can belong to
+many different small caps. In the study of random convex hulls,
+the influence of inserting this observation depends on how much
+of the body it can see through a common small cap. This question
+leads to two operators, one taking the largest of the averages,
+and one adding contributions from all visible points.
+
+Let \(\mu\) be a finite measure with a log-concave density on
+\(\R^d\), \(d\ge2\), of positive total mass. For points in the
+interior of its support put
+\[
+ v_\mu(x,y)=\inf_{H\supset\{x,y\}}\mu(H),\qquad
+ v_\mu(x)=v_\mu(x,x).
+\]
+Here and below \(H\) ranges over closed half-spaces.
+The infimum is positive and attained, by considering the sphere
+of unit normals and moving each boundary up to the two points.
+The function is measurable by continuity of half-space mass
+in the normal and the offset. Write
+\[
+ q_d=\frac{2(d-1)}d,\qquad
+ p_d=\begin{cases}2(d-1)/(d-2)&d\ge3,\\ \infty&d=2.\end{cases}
+\]
+We consider the following operators, first on nonnegative functions,
+\begin{align*}
+ \mathcal M_\mu f(x)&=\sup_{H\ni x}\frac1{\mu(H)}\int_H |f|\dd\mu,\\
+ \mathcal A_\mu f(x)&=\int \frac{f(y)}{v_\mu(x,y)}\dd\mu(y),\\
+ \mathcal A_{\mu,t} f(x)&=\frac1t\int_{\{y:v_\mu(x,y)\le t\}}f(y)\dd\mu(y),
+ \qquad t>0.
+\end{align*}
+Only half-spaces of positive mass are used.
+
+\begin{theorem}\label{th:main}
+For \(1\le q\le\infty\), uniformly over the indicated measures,
+\begin{enumerate}
+\item \(\mathcal M_\mu\) is bounded on \(L^q(\mu)\) precisely for
+\(q>q_d\).
+\item \(\mathcal A_\mu\) is bounded on \(L^q(\mu)\) precisely for
+\(q_d<q<p_d\). This is also the exact range for bounds on
+\(\mathcal A_{\mu,t}\) uniform in \(t\).
+\end{enumerate}
+The constants depend only on \(d,q\). At \(q_d\) each weak-type
+bound fails, already for Lebesgue measure on a fixed bounded convex
+body.
+\end{theorem}
+
+To see the connection with random polytopes, let
+\(W_\mu(t)=\{x:v_\mu(x)\le t\}\) and let \(V_{\mu,t}(x)\)
+be the mass of points visible from \(x\) through a half-space
+of mass at most \(t\). Theorem~\ref{th:main} gives
+\begin{equation}\label{eq:visible}
+ \int (V_{\mu,t}(x)/t)^p\dd\mu(x)
+       \le C(d,p)\mu(W_\mu(t)),\qquad 1\le p<p_d .
+\end{equation}
+Indeed the input \(\ind_{W_\mu(t)}\) gives exactly \(V_{\mu,t}/t\)
+under \(\mathcal A_{\mu,t}\). The output is supported on
+\(W_\mu(t)\), so lower powers follow by Hölder's inequality.
+For \(d\ge3\), \eqref{eq:visible} fails at \(p=p_d\), as we show
+in Section~\ref{sec:kernel}.
+
+Bárány and Reitzner~\cite[pp.~1988, 1998--1999]{BR} formulated
+the wet-part variance problem for random polytopes and a
+two-scale conjecture on sums of cap intersections.
+Bárány and Steiger~\cite{BS} obtained a local intersection
+bound for polygons. For arbitrary convex bodies the public
+manuscripts of Vázquez Velasco~\cite{VV} give an \(L^2\) estimate
+by a Laplace transform and Plancherel's theorem (R191), and
+apply common-cap bounds to the variance and to joint normal
+approximation. The uniform-body argument in the appendix of
+R551 treats the reciprocal depth of the midpoint. This is
+comparable to our kernel in that setting, since a cap through
+the midpoint contains both points after doubling its width.
+The log-concave version of R551, Section 3, gives a weighted
+\(L^2\) estimate at each scale and a visibility moment of order
+\(2+\eta_d\). Economic coverings for log-concave measures were
+studied by Pafis~\cite{Pafis}. Here we obtain the sharp ranges
+for both operators, including the reciprocal kernel for general
+log-concave densities, by a direct geometric argument. The
+two-scale comparison in~\cite{BR} has a different right-hand side
+and is not asserted here.
+
+The difficulty with an argument by sections appears already in
+a circular cone. Intersect the cone with many thin caps, each
+following a different generator from the tip to the base.
+The thick parts of these caps can be disjoint. Near the tip a
+single section can be covered by every cap. In
+Section~\ref{sec:cap} we first bound the available slopes of the
+cutting hyperplanes. We then exchange the two ends of a pair of
+caps between a section near the tip and a second section farther
+away. The resulting bound on the volume of the second section
+gives the sharp exponent. Section~\ref{sec:measure} transfers
+the estimate to log-concave densities using two levels of the
+density at a time.
+
+\section{A weighted inequality for convex caps}\label{sec:cap}
+
+A cap of a convex body \(K\subset\R^d\) has the form
+\[
+ C=\{x\in K:\ell(x)\le1\},\qquad
+ \ell(x)=p\cdot x-\min_{z\in K}p\cdot z.
+\]
+We allow \(p=0\), so the entire body is a cap. Write \(C^A\) for the
+same set with threshold \(A\ge1\). A contraction towards a minimum point
+gives \(|C^A|\le A^d|C|\). Write
+\(M(x)=(K-x)\cap(x-K)\), centred at the origin. A cap with a marked
+interior point \(x\in K\) is admissible with constant \(B\ge1\) if
+\[
+ x\in C,\qquad |C|\le B|M(x)|.
+\]
+A family is separated if the sets \(x_i+\delta M(x_i)\) have disjoint
+interiors, for a fixed \(0<\delta<1\).
+
+\begin{theorem}\label{th:cap}
+For any finite separated family of admissible marked caps
+in dimension \(d\), any \(1<p<\infty\) satisfying
+\(\sigma_d(p-2)<1\), where \(\sigma_d=\max(0,(d-2)/2)\), and any scalars \(c_i\),
+\begin{equation}\label{eq:cap}
+ \int_K\left|\sum_i c_i\ind_{C_i}(x)\right|^p\dd x
+ \le C(d,p,B,\delta)\sum_i |c_i|^p |C_i|.
+\end{equation}
+No comparison of the cap volumes is required.
+\end{theorem}
+
+We give the proof by slicing. Many caps with well-separated centres
+can induce virtually the same cap in a section. The cost of this
+multiplicity is controlled by the set of possible slopes of the
+original hyperplanes. One slope coordinate is integrated along an
+interval. An integrable power of the distance to its ends is essential
+when cap widths vary.
+
+\subsection{Centres and slopes}
+
+We record elementary comparisons. First,
+\(x+M(x)\subset C^2\) if \(x\in C\), by applying \(\ell\) to a pair
+of opposite points. For an admissible cap we have
+\[
+ C^A\subset x+O_{A,d,B}(1)M(x).
+\]
+Indeed \(C^{2A}\) contains \(x+M(x)\) and has volume \(O_{A,d,B}(|M(x)|)\).
+After a linear change putting \(M(x)\) between concentric balls
+of radii \(1\) and \(\sqrt d\), the cone over an equatorial disk with
+any point of \(C^{2A}\) as vertex bounds its distance from \(x\).
+We use John's ellipsoid theorem for this normalization.
+
+Let \(M^\circ=\{u: |u\cdot v|\le1\text{ for all }v\in M\}\).
+Each \(C_i\) has an associated set of slopes
+\[
+ P_i=p_i+\epsilon M(x_i)^\circ,\qquad |P_i|\asymp |C_i|^{-1},
+\]
+where \(p_i\) is its defining vector, \(\epsilon>0\) is a sufficiently
+small constant and the volume estimate follows by the same normalization.
+For \(q\in P_i\) and \(z\in K\), put
+\(g_q(z)=q\cdot z-\min_K q\cdot x\). Then
+\begin{equation}\label{eq:slopes}
+ \tfrac12\ell_i(z)-1\le g_q(z)\le 2\ell_i(z)+1.
+\end{equation}
+Indeed the point
+\(x_i+(z-x_i)/(1+\ell_i(z))\) lies in \(C_i^2\). Thus
+\(|(q-p_i)\cdot(z-x_i)|\le (1+\ell_i(z))/4\)
+for a suitable choice of \(\epsilon\). The minimum of
+\(\ell_i(z)+(q-p_i)\cdot(z-x_i)\) lies between \(-1/4\) and \(1/4\),
+which proves \eqref{eq:slopes}.
+
+The sets \(P_i\) have bounded multiplicity. If several contain \(q\),
+each corresponding \(C_i\) is contained in \(C_j^8\) for any other
+one, by \eqref{eq:slopes}. Their volumes are comparable, and the disjoint
+cores \(x_i+\delta M(x_i)\) all lie in \(C_j^{16}\), by the opposite
+point argument applied to \(\ell_j\) at \(x_i\).
+
+We also need a grouping observation in any dimension \(k\ge1\). For a
+finite family of positive-volume caps \(D_i\) of a convex body \(H\),
+mark each at the centre \(z_i\) of a John ellipsoid of \(D_i\). These
+marks are admissible with a dimensional constant, since the translated
+ellipsoid lies in \(M_H(z_i)\). Choose a maximal subfamily with
+disjoint interiors of \(z_i+\tfrac15 M_H(z_i)\), and assign each
+unselected member to a selected member whose core it meets. Write \(D\)
+for the selected member of a group. For a dimensional \(A\) we have
+\begin{equation}\label{eq:group}
+ |D_i|\asymp |D|,\qquad D_i\subset D^A,\qquad D\subset D_i^A
+\end{equation}
+within the group. To check this, for a common point \(w\) of two
+cores use
+\[
+ (1-\theta) M_H(z_i)\subset M_H(w)
+ \subset (1+\theta)M_H(z_i),\qquad \theta=1/5.
+\]
+The first inclusion follows from convexity. For the second, combine
+\(w\pm v\in H\) with \(z_i-(w-z_i)/\theta\in H\) in proportions
+\(1:\theta\). The marks are therefore a bounded distance apart
+in either normalized body. The comparison with \(D_i\) above and
+the oscillation bound \(|p_i\cdot v|\le1\) on \(M_H(z_i)\), for
+the defining vector of \(D_i\), yield \eqref{eq:group}. The selected
+enlargements \(D^A\), with the same marks, remain admissible and separated.
+
+\begin{corollary}\label{cor:subsets}
+The conclusion of Theorem~\ref{th:cap} holds for caps \(C_i\)
+having pairwise disjoint measurable subsets \(E_i\subset C_i\)
+with \(|E_i|\ge\delta |C_i|\), with constant depending only on
+\(d,p,\delta\).
+\end{corollary}
+
+\begin{proof}
+Use the grouping just proved. Within each group the \(E_i\) lie in
+\(D^A\) and each occupies a fixed positive fraction of its volume,
+so there are a bounded number. Apply the theorem to the selected
+enlargements weighted by the group sums of \(|c_i|\).
+\end{proof}
+
+The next elementary packing estimate will be used in one lower
+dimension. It gives the classical cap count without recourse to
+an asymptotic volume formula.
+
+\begin{lemma}\label{lem:count}
+In a \(k\)-dimensional convex body \(H\), let caps of volume
+comparable to \(s>0\) have pairwise disjoint measurable subsets
+of at least a fixed positive volume fraction. Then their number is
+\[
+ O\big((|H|/s)^{(k-1)/(k+1)}\big).
+\]
+The constant may depend on \(k\) and on the comparison and
+fraction constants.
+\end{lemma}
+
+\begin{proof}
+Group as above. It suffices to count separated admissible caps.
+After affine normalization suppose that
+\(B_2^k\subset H\subset kB_2^k\), using \(s\) for the transformed
+volume scale. Put \(h=s^{2/(k+1)}\). The cores of caps with defining
+vector of norm at least \(1/h\) lie within distance \(2h\) of the
+boundary. This layer has volume \(O(h)\), by contracting \(H\)
+towards the origin by a factor \(1-2h\) when \(2h<1\).
+There are \(O(h/s)\) such caps. Every remaining cap contains a
+Euclidean ball of radius at least \(c_k h\), by contracting the unit
+ball towards a minimum point. Its marked Macbeath body therefore
+contains a ball about the origin of comparable radius, by the
+comparison above and symmetry. Its slope set lies in a ball of
+radius \(O(1/h)\) and has volume comparable to \(1/s\). Bounded
+multiplicity gives \(O(s/h^k)\) remaining caps. Both estimates
+have the asserted order.
+\end{proof}
+
+\subsection{The slope interval in a section}
+
+Assume \eqref{eq:cap} known in dimension \(d-1\). For \(d=1\)
+we may start with the zero-dimensional assertion, where a nonempty
+section is a point of mass one, and a separated family has at most one
+member. Write \(x=(u,y)\in\R^{d-1}\times\R\). Let \([l_i,r_i]\)
+be the vertical projection of \(C_i\), with width \(w_i=r_i-l_i\).
+For \(l_i<y<r_i\) set
+\[
+ \lambda_i(y)=\frac{\min(y-l_i,r_i-y)}{w_i}.
+\]
+Ignore the finitely many endpoint levels. In the section \(H=K_y\)
+group the nonempty caps \(D_i=(C_i)_y\) as in \eqref{eq:group}.
+For \(d=1\) use the single group. We claim that for every group \(D\)
+and every \(\gamma\in(0,1)\),
+\begin{equation}\label{eq:charge}
+ \sum_{i\text{ in }D}\frac{|D|w_i}{|C_i|}\lambda_i(y)^\gamma
+ \le C_\gamma.
+\end{equation}
+
+Fix \(u_0\) at the John centre of \(D\). For \(q=(b,a)\in P_i\), \eqref{eq:slopes}
+bounds \(g_q\) by a constant \(H_0\) throughout \(D\times\{y\}\).
+Indeed \(\ell_i\) restricted to the section has minimum \(m_i<1\)
+because the slice passes through the interior of \(C_i\). If the
+affine restriction is constant at one on a slice, that slice is an
+endpoint level of \(C_i\). Otherwise the equality set has zero
+sectional measure. Thus \(D_i\) is given by the threshold one for
+\((\ell_i-m_i)/(1-m_i)\). Apply \eqref{eq:group}. Enlarge \(H_0\)
+so that \(g_q\le H_0\) on \(C_i\) as well.
+Consequently the tangential component \(b\) ranges in a set of
+volume \(O(1/|D|)\), since its oscillation on \(D\) is bounded.
+This follows by putting a John ellipsoid in \(D\), with the
+zero-dimensional convention if needed.
+
+For fixed \(b\) every such \(a\) belongs to the bounded interval
+\[
+ I=\{a': b\cdot(u-u_0)+a'(z-y)\ge-H_0
+                  \text{ for all } (u,z)\in K\}.
+\]
+Boundedness follows from the presence of points above and below
+the section. At the two vertical extremities of \(C_i\) the
+left side with \(a'=a\) is at most \(H_0\). Testing the lower
+endpoint of \(I\) at height \(r_i\) and its upper endpoint at height
+\(l_i\) gives
+\[
+ (a-\inf I)(r_i-y)\le2H_0,\qquad
+ (\sup I-a)(y-l_i)\le2H_0.
+\]
+In particular
+\[
+ w_i\le\frac{4H_0}{\operatorname{dist}(a,\partial I)},\qquad
+ \lambda_i(y)w_i\le\frac{4H_0}{|I|}.
+\]
+Thus the integral in \(a\) of
+\(\sum_i \ind_{P_i}(b,a) w_i\lambda_i(y)^\gamma\)
+over this group is bounded by a constant times
+\[
+ |I|^{-\gamma}\int_I
+ \operatorname{dist}(a,\partial I)^{\gamma-1}\dd a
+ =2^{1-\gamma}/\gamma,
+\]
+using bounded multiplicity. Empty and singleton intervals contribute
+zero. Integration in \(b\) proves \eqref{eq:charge}.
+
+\subsection{A second count by exchanging endpoints}
+
+The ratio \(R_i=|D|w_i/|C_i|\) satisfies
+\[
+ c\lambda_i(y)^{d-1}\le R_i\le C.
+\]
+Indeed the largest section of \(C_i\) has measure at least
+\(|C_i|/w_i\). Its convex hull with the two extremities gives
+the lower estimate at \(y\), and the two cones from the section at
+\(y\) give the upper estimate, using \eqref{eq:group}.
+
+For the higher exponents, the elementary lower bound on \(R_i\)
+alone would give only \((d-1)(p-2)<1\). The improvement comes
+from a second count of the members of a group. We may assume
+\(d\ge2\), since \(R_i=1\) in dimension one.
+
+Fix dyadic classes
+\[
+ \lambda\le\lambda_i<2\lambda,\qquad R\le R_i<2R,\qquad
+ w\le w_i<2w
+\]
+within a group, and separate the two choices of the nearer end.
+We assert that the number in any such class is at most
+\begin{equation}\label{eq:min}
+ C\min\left\{R^{-1},(R/\lambda^{d-1})^{(d-2)/d}\right\}.
+\end{equation}
+The first bound follows directly from the interval argument.
+Indeed \(a\) lies within \(O(1/w)\) of an endpoint of \(I\) by
+\eqref{eq:slopes} and the two extremity tests. The available
+slope volume is \(O(1/(w|D|))\), whereas each \(P_i\) occupies
+volume comparable to \(R/(w|D|)\).
+
+For the second bound we take another section, close to the
+centres of the original caps. Each \(C_i\) contains a John ellipsoid
+with vertical radius comparable to \(w\). Small fixed concentric
+contractions of these ellipsoids have bounded overlap. Indeed at
+the centre of such an ellipsoid the Macbeath body contains its
+centred translate, and the mark is admissible. Contractions by
+\(1/5\) meeting at a point therefore correspond to caps satisfying
+the volume and inclusion comparisons \eqref{eq:group}. The original
+separated cores, each of comparable volume, lie in a common
+constant enlargement by the opposite point argument. In fact, by
+the same reasoning each contraction meets at most a bounded
+number of others. We can split the class into a bounded number of
+subfamilies with disjoint contractions.
+
+The vertical projections of the half-sized copies of these
+contractions lie within \(2w\) of \(y\) and have lengths at least
+\(c w\). A fixed grid of a bounded number of levels thus permits
+a further partition, so that a common section at height \(y+s'\)
+cuts each contraction in a set of \((d-1)\)-volume comparable
+to \(|C_i|/w\). The caps in this section, denoted by \(S_i\),
+have volumes comparable to \(|D|/R\), by the cone bound for
+sections and the lower bound from the contractions. They contain
+the disjoint sections of the contractions.
+
+We claim that, writing \(k=d-1\),
+\begin{equation}\label{eq:hull}
+ \left|\operatorname{conv}\bigcup_i S_i\right|
+ \le C\lambda^{-k}|D|.
+\end{equation}
+Use affine coordinates in the horizontal space putting \(D\) in
+John position. If \(s'=0\), this is immediate from \eqref{eq:group}.
+Otherwise take \(z_i\in S_i\) and let \(z_i'\) denote the horizontal
+coordinate of a point of \(C_i\) at its opposite extremity, a
+distance \(u_i\) from \(y\) on the other side. The \(u_i\) are
+all comparable, either to \(w\) or to \(\lambda w\). The point
+\[
+ \xi_i=\alpha_i z_i+(1-\alpha_i)z_i'\in D_i,\qquad
+ \alpha_i=\frac{u_i}{u_i+|s'|}
+\]
+has \(\alpha_i\ge c\lambda\), and all the \(\alpha_i\) are comparable.
+Exchange \(z_i,z_j\) between the two interpolations. Then
+\[
+ \xi_i'=\xi_i+\alpha_i(z_j-z_i),\qquad
+ \xi_j'=\xi_j+\alpha_j(z_i-z_j)
+\]
+belong to \(H=K_y\) by convexity. For the nonnegative affine
+function defining \(D\) on \(H\), denoted by \(g\), we have
+\[
+ \frac{g(\xi_i')}{\alpha_i}+\frac{g(\xi_j')}{\alpha_j}
+ =\frac{g(\xi_i)}{\alpha_i}+\frac{g(\xi_j)}{\alpha_j}
+ \le A\left(\frac1{\alpha_i}+\frac1{\alpha_j}\right).
+\]
+Thus both new points are in a constant enlargement of \(D\),
+whose diameter is bounded in these coordinates. This proves
+\(|z_i-z_j|\le C/\lambda\) for arbitrary choices of the two
+points, and hence \eqref{eq:hull}. The argument also allows two
+choices in the same cap. Each \(S_i\) is still a cap of the convex
+hull on the left of \eqref{eq:hull}, since it was a cap of the full
+section. Lemma~\ref{lem:count} now gives the second term in
+\eqref{eq:min}.
+
+\subsection{Summation over all widths}
+
+For fixed \(\lambda,R\), summing \eqref{eq:min} in \(w\) costs at
+most a factor \(C(1+|\log\lambda|)\). To see this, return to the
+slope interval \(I=I_b\). The set of \((b,a)\) satisfying its
+inequalities is a compact convex body, because \((u_0,y)\) is an
+interior point of \(K\). Its projection \(B_0\) onto the \(b\)-space
+has volume \(O(1/|D|)\), by the John centre choice. The fibre length
+\(L(b)=|I_b|\) is concave on \(B_0\). Write \(L_*=\max L(b)>0\).
+For \(0<h<1\), contraction of \(B_0\) towards a maximizer by a
+factor \(1-h\) gives
+\[
+ |\{b\in B_0:L(b)<hL_*\}|\le (d-1)h|B_0|.
+\]
+Each \(P_i\) fits in this convex body, so \(w\ge c R/L_*\).
+For a fixed width class the two extremity tests give
+\(L(b)\le C/(\lambda w)\) wherever \((b,a)\in P_i\).
+Consequently the available slope volume is
+\(O(1/(|D|\lambda^2w^2 L_*))\), using the preceding sublevel
+estimate, with the trivial bound for \(h\ge1\). The number in this
+class is therefore \(O(1/(R\lambda^2w L_*))\). The sum over
+\(w>1/(R\lambda^2 L_*)\) is bounded. The remaining dyadic widths
+number at most \(O(1+|\log\lambda|)\) since \(R\ge c\lambda^{d-1}\).
+This proves the claimed summation cost, as the minimum in
+\eqref{eq:min} is bounded below by a positive constant for the
+admissible values of \(R\).
+
+\subsection{Completion of the induction}
+
+Put \(\rho=1/(p-1)\). We show that there is a \(0<\beta<1\)
+for which every group satisfies
+\begin{equation}\label{eq:holder}
+ \sum_{i\text{ in }D}(R_i\lambda_i^\beta)^\rho\le C.
+\end{equation}
+For \(p\le2\) this follows from \eqref{eq:charge} and \(R_i\le C\)
+with any \(0<\gamma<\min(1,\beta\rho)\). In dimension one,
+\(R_i=1\) gives the same conclusion for all finite \(p>1\).
+For \(d\ge2\) and \(p>2\), choose
+\(\sigma_d(p-2)<\beta<1\). The two terms in \eqref{eq:min} coincide
+at \(R=\lambda^{\sigma_d}\). Below this value the second term
+times \(R^\rho\) increases geometrically, and above it the first
+term times \(R^\rho\) decreases geometrically. Including the width
+sum, the contribution of the class \(\lambda\) to
+\eqref{eq:holder} is at most
+\[
+ C(1+|\log\lambda|)\lambda^{\beta\rho-\sigma_d(1-\rho)}.
+\]
+The exponent is positive, proving \eqref{eq:holder}.
+Hölder's inequality and \eqref{eq:holder} yield
+\[
+ |D|\Big(\sum_{i\text{ in }D}|c_i|\Big)^p
+ \le C \sum_{i\text{ in }D}\frac{|c_i|^p |C_i|}
+                                      {w_i\lambda_i(y)^\beta}.
+\]
+On the section, dominate the original sum in absolute value by
+the sum of the indicators of \(D^A\) weighted by the group totals
+\(\sum_{i\text{ in }D}|c_i|\). Apply the induction hypothesis to these
+enlargements, then the last estimate and \(|D^A|\le A^{d-1}|D|\).
+The resulting bound holds for each section independently of
+the choices of groups. Since
+\[
+ \int_{l_i}^{r_i}\frac{\dd y}{w_i\lambda_i(y)^\beta}
+ =\frac{2^\beta}{1-\beta},
+\]
+integration proves Theorem~\ref{th:cap}.
+
+
+\subsection{Dependence on the exponent}\label{sec:constant}
+
+For \(d\ge3\) and \(2\le p<p_d\) the constant on the right
+of \eqref{eq:cap} can be taken at most
+\begin{equation}\label{eq:cost}
+ C(d,B,\delta)\big(1+(p_d-p)^{-1}\big)^{2p_d-1}.
+\end{equation}
+To see this, first note that the constant is bounded on every
+compact subinterval of the allowed range, by interpolation of the
+linear map from \(\ell^p(|C_i|)\) to \(L^p(K)\) at the two ends.
+For the induction step the whole interval \([2,p_d]\) lies strictly
+inside the allowed range in dimension \(d-1\). The admissibility
+and separation parameters for that step are independent of \(p\).
+It therefore suffices to track the cost of the final summation for
+\((2+p_d)/2\le p<p_d\). Take
+\(\beta=(1+\sigma_d(p-2))/2\). The ratios in the two geometric
+series over \(R\) stay away from one, while the power of
+\(\lambda\) in the remaining sum equals
+\(\rho\sigma_d(p_d-p)/2\). The logarithm in the width count
+makes the bound in \eqref{eq:holder} at most
+\(C(d,B,\delta)(p_d-p)^{-2}\).
+Hölder's inequality raises this bound to \(p-1\), and the last
+integration costs \(O((p_d-p)^{-1})\). This proves \eqref{eq:cost}.
+The same estimate holds in Corollary~\ref{cor:subsets} with
+constants depending only on \(d,\delta\).
+
+\section{Half-space averages for log-concave measures}\label{sec:measure}
+
+Let \(\mu\) be a nonzero finite measure with log-concave density
+on \(\R^d\), where \(d\ge2\). Write
+\[
+ \mathcal M_\mu f(x)
+   =\sup_{H\ni x,\ \mu(H)>0}
+           \frac{1}{\mu(H)}\int_H |f|\dd\mu ,
+\]
+where the supremum is over half-spaces. The point \(x\) may be
+anywhere in \(H\). In particular the averages are not centred.
+Moving the boundary outwards slightly and using absolute continuity
+shows that half-spaces with rational data suffice. Put
+\(q_d=2-2/d\).
+
+\begin{theorem}\label{th:halfspace}
+For \(q_d<q\le\infty\) one has
+\[
+ \|\mathcal M_\mu f\|_{L^q(\mu)}
+       \le C(d,q)\|f\|_{L^q(\mu)} .
+\]
+Even weak type \((q_d,q_d)\) fails for a fixed convex body
+with uniform measure. For \(d\ge3\) one may take a circular cone,
+and in the plane one may take a square.
+\end{theorem}
+
+\begin{proof}
+The case \(q=\infty\) follows from the definition.
+First take Lebesgue measure restricted to a convex body \(K\).
+For a finite family of caps use the selection in \eqref{eq:group}.
+Each average is dominated on its cap by a dimensional constant
+times the average on the corresponding enlargement \(D^A\).
+Consequently it suffices to bound
+\[
+ \sum_D |D^A|\left(\frac{1}{|D^A|}\int_{D^A}|f|\dd x\right)^q
+           \le C\int_K |f|^q\dd x .
+\]
+Indeed the pointwise supremum to the power \(q\) is bounded
+by the sum of the corresponding \(q\)-th powers.
+This inequality is dual to Theorem~\ref{th:cap} for the selected
+enlargements, with \(p=q/(q-1)\). Their marks remain admissible
+and separated. Increasing finite families give the assertion on \(K\).
+
+The passage to varying density uses two different layers, since
+the point where the average is taken need not be in the layer
+carrying the data. Multiplying the measure by a constant does not
+affect the assertion. Write \(\dd\mu=e^{-V}\dd x\) with \(V\)
+a lower semicontinuous convex function, possibly infinite, and
+\(\min V=0\). These conventions can be achieved by taking the
+closed convex extension from the interior of the support.
+Indeed every nonempty strict sublevel set has finite volume by
+integrability. Once it contains a ball it is bounded by convexity.
+The closed extension is therefore proper with a finite attained
+minimum, and changes the original density at most on a null set.
+
+Write \(K_l=\{V\le l\}\) for \(l>0\), and put
+\(A_j=\{j\le V<j+1\}\), \(f_j=f\ind_{A_j}\), \(j=0,1,\ldots\).
+The sets \(K_l\) are convex bodies. For a closed half-space
+of positive mass let \(m=\lfloor\min_H V\rfloor\). For \(l\ge m+2\),
+\begin{equation}\label{eq:densitycap}
+ |H\cap K_l|\le (l-m)^d |H\cap K_{m+2}|,
+ \qquad
+ \mu(H)\ge e^{-m-2}|H\cap K_{m+2}|.
+\end{equation}
+The contraction of ratio \(1/(l-m)\) towards a minimum point
+of \(V\) on \(H\) proves the first inequality.
+
+Fix \(x\in A_k\). An average of \(|f_j|\) contributing at \(x\)
+can be nonzero only for \(m\le\min(j,k)\). Take
+\(l=2+\max(j,k)\). By \eqref{eq:densitycap} that average is at most
+\[
+ e^{m+2-j}(l-m)^d\,\mathcal M_{K_l}f_j(x),
+\]
+where the latter operator uses ordinary volume on \(K_l\).
+Taking the supremum for each \(m\), applying the convex-body
+estimate on \(K_l\), and summing gives, with \(p=q/(q-1)\),
+\[
+ \|\ind_{A_k}\mathcal M_\mu f\|_{L^q(\mu)}
+ \le C \sum_{j\ge0}\sum_{m=0}^{\min(j,k)}
+  (2+\max(j,k)-m)^d e^{-(k-m)/q-(j-m)/p}
+         \|f_j\|_{L^q(\mu)} .
+\]
+The exponential factors come from the output density, the
+normalization of the half-space and the input density.
+The inner sum is at most \(C e^{-c|j-k|}\), with \(c>0\).
+The convolution inequality on \(\ell^q\) proves the result.
+
+For sharpness in \(d\ge3\) take
+\(K=\{(u,t):u\in\R^{d-1},\ |u|\le t\le1\}\).
+For a small \(h>0\) and a unit vector \(\theta\in\R^{d-1}\)
+let \(C_\theta=\{(u,t)\in K:t-\theta\cdot u\le h\}\).
+Put
+\[
+ F_h(u,t)=t^{-d/2}\ind_{\{2h<t<1,\ t-h/4<|u|\le t\}} .
+\]
+Each cap has volume comparable to \(h^{d/2}\). In fact at a
+height \(t>2h\) its section has radial depth comparable to \(h\)
+and transverse radius comparable to \(\sqrt{th}\), and the
+heights \(t\le2h\) contribute \(O(h^d)\). The intersection of
+that section with the support of \(F_h\) still has measure at least
+\(c h(th)^{(d-2)/2}\), by restricting the radial depth to
+\((0,h/4)\) and the angle to \(c\sqrt{h/t}\).
+Consequently
+\[
+ \frac{1}{|C_\theta|}\int_{C_\theta} F_h\dd x
+       \gtrsim \log(1/h),\qquad
+ \int_K F_h^{q_d}\dd x\asymp h\log(1/h).
+\]
+The union of the caps has volume at least \(ch\). Thus the
+weak type inequality would give
+\(h(\log(1/h))^{q_d}\lesssim h\log(1/h)\), a contradiction.
+
+On \([0,1]^2\) use the indicator of \([0,h]^2\).
+For \(h\le x,y\le1/2\) the triangle with intercepts \(2x,2y\)
+contains the small square and \((x,y)\), giving an average
+\(h^2/(2xy)\). The part of this range with \(xy<h\)
+has area comparable to \(h\log(1/h)\), ruling out weak type
+\((1,1)\). In higher dimensions weak type at any smaller
+\(q\ge1\) would imply strong type at \(q_d\) by interpolation
+with \(L^\infty\).
+\end{proof}
+
+A useful dual statement does not require a choice of centres or
+any fixed fraction of a half-space.
+\begin{corollary}\label{cor:halfspace}
+Let \(H_i\) be a finite family of half-spaces with positive
+\(\mu\)-measure. Let \(E_i\subseteq H_i\) be pairwise disjoint
+measurable sets. For \(1<p<\infty\), with \(p<2(d-1)/(d-2)\)
+when \(d>2\),
+\[
+ \int\left|\sum_i c_i\frac{\mu(E_i)}{\mu(H_i)}
+                              \ind_{H_i}\right|^p\dd\mu
+       \le C(d,p)\sum_i |c_i|^p\mu(E_i).
+\]
+In particular if \(\mu(E_i)\ge c\mu(H_i)\), the estimate
+\eqref{eq:cap} holds with \(\mu\) in place of volume and a
+constant depending also on \(c>0\).
+\end{corollary}
+\begin{proof}
+Pair the sum with a function \(f\) in \(L^{p/(p-1)}(\mu)\).
+The absolute value is at most
+\(\sum_i |c_i|\int_{E_i}\mathcal M_\mu f\dd\mu\).
+Use disjointness, H\"older's inequality and
+Theorem~\ref{th:halfspace}. For the last assertion divide
+each coefficient by \(\mu(E_i)/\mu(H_i)\).
+\end{proof}
+\section{Common-cap kernels and the critical moment}\label{sec:kernel}
+
+\subsection{All scales of the reciprocal kernel}
+
+For Lebesgue measure on \(K\), let \(v_K\) denote the least
+volume of a common cap. For a finite collection of positive-volume
+caps put
+\[
+ k(x,y)=\max_C\frac{\ind_C(x)\ind_C(y)}{|C|},
+\]
+taking a maximum of zero if no cap contains the pair. Apply the
+selection in \eqref{eq:group}. The grouped caps are contained in
+\(D^A\) and have comparable volume, so
+\[
+ k(x,y)\le C_d\sum_D
+ \frac{\ind_{D^A}(x)\ind_{D^A}(y)}{|D^A|}.
+\]
+For \(q_d<q<p_d\) the conjugate exponent \(q'\) lies in the same
+interval. Both \(q\) and \(q'\) are strictly below \(p_d\).
+Apply Theorem~\ref{th:cap} first by duality and then directly
+to the selected enlargements. For nonnegative \(f\) this gives
+\begin{align*}
+ \left\|\int_K k(\,\cdot\,,y) f(y)\dd y\right\|_q^q
+ &\le C\sum_D |D^A|
+       \left(\frac{\int_{D^A} f\dd y}{|D^A|}\right)^q\\
+ &\le C'\int_K f^q\dd y .
+\end{align*}
+An increasing sequence of finite collections exhausting rational
+half-spaces gives \(1/v_K(x,y)\) in the limit. Indeed both points
+can be put strictly inside by an arbitrarily small outward shift.
+Monotone convergence proves the bound simultaneously over all scales.
+
+For \(\mu\) as in Section~\ref{sec:measure}, use the same layers
+\(A_j,A_k\) and write \(l=2+\max(j,k)\).
+For \(x\in A_k,y\in A_j\), every half-space \(H\) containing
+both has \(m=\lfloor\min_H V\rfloor\le\min(j,k)\). By
+\eqref{eq:densitycap},
+\[
+ \frac1{\mu(H)}
+ \le\frac{e^{m+2}(l-m)^d}{|H\cap K_l|}
+ \le\frac{e^{m+2}(l-m)^d}{v_{K_l}(x,y)} .
+\]
+This gives a bound for \(1/v_\mu(x,y)\) upon summing in \(m\).
+The same two-layer convolution as in Theorem~\ref{th:halfspace},
+with the uniform-body reciprocal kernel in place of the maximal
+operator, proves
+\(\|\mathcal A_\mu f\|_q\le C(d,q)\|f\|_q\).
+Pointwise domination gives the bound for \(\mathcal A_{\mu,t}\).
+
+For \(d\ge3\) all the caps in the cone example of
+Theorem~\ref{th:halfspace} have the same volume, say \(\tau\).
+The operator \(\mathcal A_{\mu,\tau}\) dominates the corresponding
+averages on their union. In the planar example use \(\tau=2h\).
+Every relevant triangle has area at most \(2h\) and contains
+the small square, giving \(\mathcal A_{\mu,\tau} f\ge h/2\)
+on a set of area comparable to \(h\log(1/h)\).
+This proves the weak endpoint failures at \(q_d\) for the
+single-scale family and hence for the full kernel. The kernels
+at a single scale are symmetric and bounded for each fixed
+\(\tau>0\). Duality excludes strong bounds at \(p_d\), and
+interpolation with the \(L^2\) estimate excludes the exponents
+outside the closed interval. This proves Theorem~\ref{th:main}.
+
+\subsection{The cone at the endpoint}
+
+For \(d\ge3\) write \(\sigma=(d-2)/2\) and take the cone
+\(K=\{(u,z):|u|\le z\le1\}\) with Lebesgue measure. Keep
+the caps \(C_\theta=\{z-\theta\cdot u\le h\}\cap K\) of
+volume \(\tau\asymp h^{d/2}\) for small \(h\).
+We first check that
+\begin{equation}\label{eq:cone-wet}
+ |W_K(\tau)|\asymp h .
+\end{equation}
+The lower bound follows from their union. For the upper bound,
+write \(r=z-|u|\). At \(x=(u,z)\) choose a unit vector \(e\)
+in the direction of \(u\), arbitrary if \(u=0\). A centrally
+symmetric box about \(x\) in \(K\) consists of the points
+\[
+ (u+(a-b)e+v,z+a),\qquad
+ |a|\le c\min(z,1-z),\quad |b|\le cr,\quad
+ v\perp e,\quad |v|\le c\sqrt{zr}.
+\]
+Indeed the squared distance available transversely is
+\((r+b)(2(z+a)-r-b)\ge c' r z\) for small fixed \(c\).
+A half-space through its centre contains half its volume. Hence
+\[
+ v_K(x)\gtrsim \min(z,1-z)\,r^{d/2}z^\sigma .
+\]
+Integrating in polar coordinates gives the upper bound
+\[
+ |W_K(\tau)|\lesssim
+ h\int_0^1 z^{d-2-2\sigma/d}\min(z,1-z)^{-2/d}\dd z
+ \lesssim h .
+\]
+
+Suppose \(2h<z<1/4\) and \(0<r<h/4\). All directions \(\theta\)
+at angular distance at most \(c\sqrt{h/z}\) from \(e\) satisfy
+\(x\in C_\theta\). We can select at least \(c_d z^{-\sigma}\)
+such directions separated by \(C_d\sqrt h\), by the elementary
+area comparison for spherical balls. The portions of their caps
+in \(1/2<z'<3/4\) are disjoint for a sufficiently large
+separation constant and each has volume comparable to \(\tau\).
+Consequently \(V_{\mu,\tau}(x)/\tau\gtrsim z^{-\sigma}\).
+Since \(\sigma p_d=d-1\), this yields
+\[
+ \int_K (V_{\mu,\tau}/\tau)^{p_d}\dd x
+ \gtrsim h\int_{2h}^{1/4} z^{d-2-\sigma p_d}\dd z
+ \asymp h\log(1/h).
+\]
+By \eqref{eq:cone-wet} this proves the claimed failure of
+\eqref{eq:visible} at the endpoint.
+
+The same example shows that Theorem~\ref{th:cap} is sharp even
+for equal-volume caps with unit coefficients. Choose a maximal
+\(C_d\sqrt h\)-separated set of directions on the whole sphere.
+For \(2h<z<c_0\) with sufficiently small fixed \(c_0\), the
+spherical patch above contains at least \(c z^{-\sigma}\)
+chosen directions, by covering the concentric patch of half
+the radius. Their caps have total volume, counted with
+multiplicity, comparable to \(h\). Their disjoint portions
+at mid-height have comparable individual volumes, so
+Corollary~\ref{cor:subsets} would contradict the last integral
+estimate for the multiplicity at \(p_d\) if the theorem held
+there. The failure for larger finite powers follows by monotonicity
+of powers of the integer-valued multiplicity.
+In dimension two equal-volume triangles in the unit square
+with intercepts \(2^{-i},2^{i-N}\), \(1\le i<N\), give unbounded
+multiplicity on a set of positive area. Each contains the box
+obtained by taking each coordinate between \(1/4\) and \(3/8\)
+of its respective intercept. The boxes are disjoint and occupy
+a fixed positive fraction of the triangles.
+
+\Needspace{10\baselineskip}
+\section*{Acknowledgment}
+I asked for a search for open problems with broad consequences
+and for the methods developed for individual questions to be
+tested in greater generality. Here a question about overlap in
+random polytopes led to estimates for arbitrary collections of
+caps and for log-concave measures. Astra, an AI assistant from
+OpenAI, identified the problem, developed the arguments, checked
+the estimates and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BR}
+I. Bárány and M. Reitzner, On the variance of random polytopes,
+\emph{Adv. Math.} \textbf{225} (2010), 1986--2001.
+\href{https://doi.org/10.1016/j.aim.2010.04.012}{doi:10.1016/j.aim.2010.04.012}.
+
+\bibitem{BS}
+I. Bárány and W. Steiger, On the variance of random polygons,
+\emph{Comput. Geom.} \textbf{46} (2013), 173--180.
+
+\bibitem{Pafis}
+M. Pafis, Economic cap coverings for log-concave measures,
+preprint (2026).
+\href{https://arxiv.org/abs/2611.29013v1}{arXiv:2611.29013v1}.
+
+\bibitem{VV}
+A. Vázquez Velasco, \emph{kiwi-math-slopdrop}, research collection
+(2026), \href{https://doi.org/10.5281/zenodo.25137867}{doi:10.5281/zenodo.25137867}.
+See
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/69279361e565ff31d9214a0658c08e4cbc53d80b/results/discrete-geometry-and-tilings/r191-barany-reitzner-variance/PROOF.md}{R191},
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/69279361e565ff31d9214a0658c08e4cbc53d80b/projects/random-convex-hulls/r551-random-hull-mixed-gaussian/MIXED-TV.md}{R551, uniform samples}, and
+\href{https://github.com/aadrianvv/kiwi-math-slopdrop/blob/69279361e565ff31d9214a0658c08e4cbc53d80b/projects/random-convex-hulls/r551-random-hull-mixed-gaussian/LOG-CONCAVE.md}{R551, log-concave samples}.
+\end{thebibliography}
+\end{document}
+
+

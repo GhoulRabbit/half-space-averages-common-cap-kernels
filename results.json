@@ -1,0 +1,61 @@
+{
+  "exact": 40397,
+  "rows": [
+    {
+      "exponent": 5,
+      "error": 4.884981308350689e-15,
+      "capOverH2": 0.4896443684895833,
+      "capAverageOverLog": 0.875522145997977,
+      "inputOverHLog": 0.9586691293446499,
+      "weakRatioLowerBound": 0.25153573812085034
+    },
+    {
+      "exponent": 9,
+      "error": 3.9968028886505635e-15,
+      "capOverH2": 0.4993491967519124,
+      "capAverageOverLog": 0.8667723403019051,
+      "inputOverHLog": 0.978015565229364,
+      "weakRatioLowerBound": 0.34347452706744797
+    },
+    {
+      "exponent": 15,
+      "error": 1.7763568394002505e-15,
+      "capOverH2": 0.499989827532166,
+      "capAverageOverLog": 0.8696508515257033,
+      "inputOverHLog": 0.9873879389357276,
+      "weakRatioLowerBound": 0.4523049399870309
+    },
+    {
+      "exponent": 21,
+      "error": 6.217248937900877e-15,
+      "capOverH2": 0.4999998410542948,
+      "capAverageOverLog": 0.871243262208073,
+      "inputOverHLog": 0.9911710155103588,
+      "weakRatioLowerBound": 0.5400242896387488
+    },
+    {
+      "exponent": 27,
+      "error": 3.1086244689504383e-15,
+      "capOverH2": 0.4999999975164731,
+      "capAverageOverLog": 0.8721099902705369,
+      "inputOverHLog": 0.9932084669581446,
+      "weakRatioLowerBound": 0.6153764815701853
+    },
+    {
+      "exponent": 33,
+      "error": 7.771561172376096e-16,
+      "capOverH2": 0.4999999999611949,
+      "capAverageOverLog": 0.8726518636084932,
+      "inputOverHLog": 0.9944818793208287,
+      "weakRatioLowerBound": 0.6824602911694986
+    },
+    {
+      "exponent": 39,
+      "error": 6.661338147750939e-15,
+      "capOverH2": 0.49999999999939365,
+      "capAverageOverLog": 0.873022621929672,
+      "inputOverHLog": 0.9953531615322417,
+      "weakRatioLowerBound": 0.743516456749553
+    }
+  ]
+}
