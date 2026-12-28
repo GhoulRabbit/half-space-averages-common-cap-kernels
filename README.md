@@ -2,7 +2,7 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 27 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
+[Paper](https://ghoulrabbit.github.io/half-space-averages-common-cap-kernels/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
 
 For every finite log-concave density in dimension d ≥ 2, the half-space maximal operator is bounded uniformly exactly for q > 2−2/d. We obtain the sharp interval for the common-cap kernel and its single-scale versions.
 
